@@ -24,6 +24,7 @@ dist-ssr
 *.sw?
 
 # LaTeX
+build/
 *.aux
 *.out
 *.toc
