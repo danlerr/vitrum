@@ -15,7 +15,8 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{graphicx}
-\usepackage{tikz}          % diagramma dei casi d'uso
+\usepackage{float}         
+\usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric}
 \usepackage[most]{tcolorbox}
 \usepackage[colorlinks=true,urlcolor=accento,linkcolor=accento,citecolor=accento]{hyperref}
@@ -90,9 +91,9 @@
 
 % Mockup: \mockup{file dentro la cartella mockup/}{didascalia}
 \newcommand{\mockup}[2]{%
-  \begin{figure}[h!]
+  \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\linewidth]{mockup/#1}
+    \includegraphics[width=0.85\linewidth]{mockup/#1}
     \caption{#2}
   \end{figure}}
 
@@ -426,21 +427,44 @@ il sistema la verifica. UC2 parte da una soluzione già caricata.
 \end{center}
 
 % =====================================================================
+\newpage
 \section{Mockup}
 
-\tbd{mockup delle schermate dell'iterazione 1}
+Le schermate seguenti mostrano l'interfaccia dell'iterazione 1 su desktop (1440 × 900 px).
+L'ordine segue i due casi d'uso.
 
-% Esempio d'uso, una volta salvate le immagini nella cartella mockup/:
-% \mockup{caricamento.png}{Pagina di caricamento di istanza e soluzione (UC1).}
+\subsection{Caricamento e verifica (UC1)}
+
+\mockup{0-load-empty.png}{Caricamento, stato iniziale: nessun file caricato. La verifica
+  resta disattivata finché mancano mappa, scenario e soluzione (UC1, passo 1).}
+
+\mockup{1-load.png}{Caricamento: mappa e scenario caricati e controllati, con l'anteprima
+  della griglia; resta da caricare la soluzione (UC1, passi 2--4; RF1--RF3).}
+
+\mockup{2-validation-invalid.png}{Verifica di una soluzione non valida: esito, metriche ed
+  elenco degli errori ordinati per istante, segnati anche sulla mappa. Ogni errore apre la
+  riproduzione all'istante corrispondente (UC1, scenario 7a; RF4--RF6, RF12).}
+
+\mockup{2b-validation-valid.png}{Verifica di una soluzione valida: esito e metriche
+  (UC1, passo 7; RF6).}
+
+\subsection{Riproduzione (UC2)}
+
+\mockup{3-replay.png}{Riproduzione all'istante 12: errori dell'istante evidenziati sulla
+  griglia, agente selezionato con il suo percorso, controlli di riproduzione e timeline con
+  gli errori (UC2; RF7--RF13).}
+
+\mockup{3b-replay-menu-open.png}{Riproduzione con il menu laterale aperto. Le voci
+  dell'archivio sono previste per le iterazioni successive.}
 
 % =====================================================================
+\newpage
 \section{Glossario}\label{sec:glossario}
 
 \begin{description}[leftmargin=1.3em,itemsep=0.1em,font=\normalfont\bfseries]
   \item[Agente] entità che si muove sulla mappa da una posizione di partenza a una destinazione.
   \item[Azione] ciò che un agente fa in un istante: \emph{attesa}, se resta nella propria cella,
         oppure \emph{spostamento}, se passa in una cella adiacente.
-        codice lato server scritto dal team; nel progetto è Supabase.
   \item[Benchmark MovingAI] raccolta pubblica di mappe e scenari usata nella ricerca per
         confrontare gli algoritmi MAPF; ne definisce anche il formato dei file.
   \item[Conflitto] situazione in cui i piani di due o più agenti non possono essere eseguiti
@@ -500,6 +524,7 @@ il sistema la verifica. UC2 parte da una soluzione già caricata.
     0.2 & 9/12/2026 & Iter-1: obiettivi, vincoli e assunzioni, requisiti
                        funzionali (RF), UC1, glossario. \\
     0.2 & 10/12/2026 & Iter-1: UC2, requisiti non funzionali (RNF), glossario \\
+    0.2 & 11/12/2026 & Iter-1: mockup \\
     \bottomrule
   \end{tabularx}
 \end{center}

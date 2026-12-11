@@ -1,0 +1,280 @@
+% =====================================================================
+%  Brand guidelines — Vitrum
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{pifont}        % croce degli usi scorretti
+\usepackage{needspace}     % tiene i titoli vicini alle loro tavole
+\usepackage{tikz}          % spazio di rispetto, campioni di colore, agenti
+\usetikzlibrary{calc,arrows.meta,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=accento,linkcolor=accento,citecolor=accento]{hyperref}
+
+\graphicspath{{loghi/}}
+
+% ---------------------------------------------------------------------
+%  Dati del documento
+% ---------------------------------------------------------------------
+\newcommand{\prodotto}{Vitrum}
+\newcommand{\team}{Daniele Antonucci \quad·\quad Leonardo Pastorelli}
+\newcommand{\corso}{Front-End Engineering · a.a.\ 2026/27}
+\newcommand{\versione}{0.1}
+\newcommand{\figma}{https://www.figma.com/design/itGRcVTQDjna4XrvpsnZRX}
+
+% ---------------------------------------------------------------------
+%  Stile
+% ---------------------------------------------------------------------
+\definecolor{accento}{HTML}{1F4E79}
+\definecolor{grigio}{HTML}{5F6B7A}
+\definecolor{sfondo}{HTML}{F2F5F9}
+\definecolor{dadefinire}{HTML}{B45309}
+
+\titleformat{\section}{\large\bfseries\color{accento}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accento}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.15em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.15em,topsep=0.3em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% Decisione ancora aperta, da usare dentro il testo
+\newcommand{\tbd}[1]{{\color{dadefinire}\textbf{[da definire: #1]}}}
+
+% ---------------------------------------------------------------------
+%  Palette di Vitrum (stessi valori delle variabili del file Figma)
+% ---------------------------------------------------------------------
+% Il Blu Vitrum coincide con il colore accento dei documenti.
+\definecolor{blutenue}{HTML}{E8EEF5}
+\definecolor{inchiostro}{HTML}{111827}
+\definecolor{grigiotesto}{HTML}{5B6472}
+\definecolor{grigiofondo}{HTML}{F6F7F9}
+\definecolor{valido}{HTML}{067647}
+\definecolor{errore}{HTML}{B42318}
+\definecolor{avviso}{HTML}{B54708}
+\definecolor{agente1}{HTML}{0072B2}
+\definecolor{agente2}{HTML}{E69F00}
+\definecolor{agente3}{HTML}{009E73}
+\definecolor{agente4}{HTML}{CC79A7}
+\definecolor{agente5}{HTML}{56B4E9}
+\definecolor{agente6}{HTML}{6A3D9A}
+
+% Caratteri dell'interfaccia, usati solo negli esempi della sezione Tipografia.
+% Il peso si sceglie con \peso{m} (Regular), \peso{medium}, \peso{sb} (SemiBold).
+\newcommand{\plexsans}{\fontfamily{IBMPlexSans-TLF}\selectfont}
+\newcommand{\plexmono}{\fontfamily{IBMPlexMono-TLF}\selectfont}
+\newcommand{\peso}[1]{\fontseries{#1}\selectfont}
+
+% ---------------------------------------------------------------------
+%  Elementi delle tavole
+% ---------------------------------------------------------------------
+% Riquadro con un contenuto centrato:
+% \begin{superficie}[opzioni]{sfondo}{larghezza}{altezza} ... \end{superficie}
+\newtcolorbox{superficie}[4][]{
+  enhanced, nobeforeafter,
+  colback=#2, colframe=#2, boxrule=0pt, arc=2pt,
+  width=#3, height=#4, halign=center, valign=center,
+  left=0pt, right=0pt, top=0pt, bottom=0pt, #1
+}
+% Bordo per i riquadri su fondo bianco: \begin{superficie}[conbordo]...
+\tcbset{conbordo/.style={colframe=accento!35, boxrule=0.5pt}}
+
+% Tavola con didascalia:
+% \tessera[opzioni]{sfondo}{larghezza}{altezza}{contenuto}{didascalia}
+\newcommand{\tessera}[6][]{%
+  \begin{minipage}[t]{#3}
+    \begin{superficie}[#1]{#2}{#3}{#4}#5\end{superficie}\par\vspace{4pt}
+    {\footnotesize\color{grigio}#6}
+  \end{minipage}}
+
+% Campione di colore: \campione{nome}{colore}{HEX}{R, G, B}{uso}
+\newcommand{\campione}[5]{%
+  \begin{minipage}[t]{0.31\linewidth}
+    \tikz\filldraw[fill=#2, draw=grigio!30, rounded corners=2pt] (0,0) rectangle (\linewidth,1.2cm);\par\vspace{2pt}
+    {\small\bfseries #1}\par
+    {\footnotesize\ttfamily\color{grigio}\##3\quad RGB #4}\par
+    {\footnotesize\color{grigio}#5}
+  \end{minipage}}
+
+% Agente come appare sulla mappa: \agente{colore}{numero}{colore del numero}
+\newcommand{\cifraagente}{\fontfamily{IBMPlexSans-TLF}\fontseries{sb}\selectfont\footnotesize}
+\newcommand{\agente}[3]{%
+  \tikz[baseline=-0.65ex]\node[circle, fill=#1, text=#3, inner sep=0pt,
+    minimum size=0.62cm, font=\cifraagente]{#2};}
+
+% Uso scorretto: \nonfare[sfondo]{contenuto}{descrizione}
+\newcommand{\nonfare}[3][sfondo]{%
+  \begin{minipage}[t]{0.31\linewidth}
+    \begin{superficie}{#1}{\linewidth}{2.7cm}#2\end{superficie}\par\vspace{4pt}
+    {\small\color{errore}\ding{55}}\ \ {\small #3}
+  \end{minipage}}
+
+% =====================================================================
+\begin{document}
+
+% ---------------- Intestazione ----------------
+{\color{grigio}\small \corso\hfill Brand guidelines}
+
+\vspace{0.6em}
+{\fontsize{26}{30}\selectfont\bfseries\color{accento} \prodotto}
+
+\vspace{0.3em}
+{\large Brand guidelines}
+
+\vspace{0.5em}
+{\color{grigio}\small \team}
+
+\vspace{0.3em}
+{\color{accento}\rule{\linewidth}{0.8pt}}
+
+\begin{center}
+  \small
+  \begin{tabularx}{0.9\linewidth}{@{}>{\bfseries}l X@{}}
+    Versione            & \versione \\
+    Data                & \today \\
+    Stato               & Bozza \\
+  \end{tabularx}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\newpage
+\section{Introduzione}
+
+Questo documento raccoglie le linee guida d'identità visiva di \prodotto{}: come usare il logo, i
+colori e i caratteri nell'applicazione, nei documenti del corso e nelle presentazioni. Lo scopo è
+mantenere un aspetto coerente ovunque il progetto compaia.
+
+
+% =====================================================================
+\section{Il logo}
+
+\subsection{Origine}
+
+Il marchio nasce da una mappa benchmark del MAPF \href{https://movingai.com/benchmarks/mapf/w_woundedcoast.png}{w\_woundedcoast}. Della mappa
+restano solo i due corridoi principali: scendono dall'alto e convergono in una V, l'iniziale di
+\prodotto{}. La V termina nell'anello in basso, che rappresenta il target, il punto verso cui
+convergono i percorsi degli agenti. 
+
+\begin{center}
+  \tessera{black}{4.4cm}{4.4cm}{\includegraphics[height=4.2cm]{mappa-benchmark}}{Mappa benchmark}%
+  \hfill\raisebox{2.3cm}{\color{grigio}\Large$\rightarrow$}\hfill
+  \tessera{sfondo}{4.4cm}{4.4cm}{\includegraphics[height=3.4cm]{corridoi-principali}}{Corridoi principali}%
+  \hfill\raisebox{2.3cm}{\color{grigio}\Large$\rightarrow$}\hfill
+  \tessera{sfondo}{4.4cm}{4.4cm}{\includegraphics[height=3.2cm]{marchio-blu}}{Marchio: la V converge nel goal}
+\end{center}
+
+\subsection{Versioni}
+
+Il logo ha tre versioni, da scegliere in base allo spazio disponibile.
+
+\begin{center}
+  \tessera[conbordo]{white}{8cm}{3.4cm}{\includegraphics[height=1.25cm]{logo-orizzontale-blu}}{\textbf{Logo orizzontale} · versione principale. Marchio e nome affiancati: va usato ovunque ci sia spazio (barra dell'applicazione, copertine, slide).}%
+  \hfill
+  \tessera{sfondo}{3.8cm}{3.4cm}{\includegraphics[height=2.4cm]{marchio-blu}}{\textbf{Marchio} · quando il nome è già presente o lo spazio è quadrato.}%
+  \hfill
+  \tessera[conbordo]{white}{3.8cm}{3.4cm}{\includegraphics[height=2.2cm]{icona}}{\textbf{Icona} · applicazione, favicon, avatar.}
+\end{center}
+
+Il marchio esiste in due pesi, con la stessa forma e un diverso spessore del tratto:
+\begin{itemize}
+  \item \textbf{regolare} (\texttt{marchio-blu.pdf}), da usare a 64\,px o più;
+  \item \textbf{spesso} (\texttt{marchio-spesso-blu.pdf}), da usare sotto i 64\,px, dove il tratto
+        regolare diventerebbe troppo sottile. Il logo orizzontale e l'icona usano già il peso spesso.
+\end{itemize}
+
+\subsection{Colori del logo}
+
+
+\begin{center}
+  \tessera[conbordo]{white}{3.8cm}{2.9cm}{\includegraphics[height=1.9cm]{marchio-blu}}{Blu su bianco}%
+  \hfill
+  \tessera{grigiofondo}{3.8cm}{2.9cm}{\includegraphics[height=1.9cm]{marchio-blu}}{Blu su grigio chiaro}%
+  \hfill
+  \tessera{accento}{3.8cm}{2.9cm}{\includegraphics[height=1.9cm]{marchio-bianco}}{Bianco su Blu \prodotto{}}%
+  \hfill
+  \tessera{inchiostro}{3.8cm}{2.9cm}{\includegraphics[height=1.9cm]{marchio-bianco}}{Bianco su Inchiostro}
+\end{center}
+
+\begin{center}
+  \tessera{accento}{8cm}{2.6cm}{\includegraphics[height=1.1cm]{logo-orizzontale-bianco}}{Logo orizzontale in negativo}%
+  \hfill
+  \tessera{inchiostro}{8cm}{2.6cm}{\includegraphics[height=1.1cm]{logo-orizzontale-bianco}}{Logo orizzontale su fondo scuro}
+\end{center}
+
+\subsection{Icona}
+
+L'icona è il marchio bianco, nel peso spesso, su un quadrato Blu \prodotto{}.
+
+\begin{center}
+  \begin{tikzpicture}[baseline]
+    \foreach \s/\px [count=\i] in {2.6/128, 1.3/64, 0.65/32, 0.41/20} {
+      \node[anchor=south west, inner sep=0pt] (I\i) at (\i*3.1-3.1+1.3-\s/2, 0) {\includegraphics[height=\s cm]{icona}};
+      \node[anchor=north, font=\footnotesize\ttfamily, text=grigio] at (I\i.south) [yshift=-4pt] {\px\,px};
+    }
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Variante a celle}
+
+Esiste anche una variante alternativa, che disegna la stessa V come una mappa a griglia: 16 × 15
+celle, corridoi larghi una cella e connessi in 4 direzioni. 
+
+\begin{center}
+  \tessera{sfondo}{4.2cm}{4.2cm}{\includegraphics[height=3.2cm]{marchio-celle}}{Marchio a celle}%
+  \hspace{1cm}
+  \tessera[conbordo]{white}{7.2cm}{4.2cm}{\includegraphics[height=1.25cm]{logo-orizzontale-celle}}{Logo orizzontale a celle}
+\end{center}
+
+% =====================================================================
+\needspace{10cm}
+\section{Colori}
+
+\section{Tipografia}
+
+\subsection{Caratteri}
+
+
+\subsection{Stili di testo}
+
+
+\section{File}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}lX@{}}
+  \toprule
+  \normalfont\bfseries File & \textbf{Contenuto} \\
+  \midrule
+  logo-orizzontale-blu.pdf    & Logo orizzontale, versione principale \\
+  logo-orizzontale-bianco.pdf & Logo orizzontale in negativo \\
+  marchio-blu.pdf             & Marchio, peso regolare \\
+  marchio-bianco.pdf          & Marchio in negativo, peso regolare \\
+  marchio-spesso-blu.pdf      & Marchio, peso spesso (sotto i 64\,px) \\
+  marchio-spesso-bianco.pdf   & Marchio in negativo, peso spesso \\
+  icona.pdf                   & Icona dell'applicazione \\
+  marchio-celle.pdf           & Variante a celle, marchio \\
+  logo-orizzontale-celle.pdf  & Variante a celle, logo orizzontale \\
+  corridoi-principali.pdf     & Corridoi principali della mappa (solo per spiegarne l'origine) \\
+  mappa-benchmark.png         & Mappa benchmark di partenza \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
