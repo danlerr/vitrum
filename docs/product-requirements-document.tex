@@ -259,8 +259,10 @@ ruoli (ospite, utente registrato) verranno introdotti con l'archivio.
            di percorsi della soluzione & \must & UC1 \\
     RF3  & Controllare formato e coerenza dei file, con messaggi di errore comprensibili
            & \must & UC1 \\
+    RF14 & Scegliere mappa e scenario da un catalogo di istanze del benchmark MovingAI
+       & \must & UC1 \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{Verifica}} \\
+    \multicolumn{4}{@{}l}{\textit{Verifica}} \\ 
     RF4  & Verificare la soluzione: conflitti di vertice, di arco e di scambio, mosse illegali,
            partenze e arrivi & \must & UC1 \\
     RF5  & Mostrare l'esito della verifica e l'elenco degli errori, con tipo, agenti e istante
@@ -351,6 +353,8 @@ il sistema la verifica. UC2 parte da una soluzione già caricata.
   \end{enumerate}
   \ucalternativi
   \begin{alternativi}
+    \alt{2a}{L'utente sceglie mappa e scenario dal catalogo: il sistema li carica
+         e si prosegue dal passo 3.}
     \alt{3a}{La mappa o lo scenario non rispettano il formato: il sistema mostra un messaggio che
              indica il problema e si torna al passo 2.}
     \alt{3b}{Lo scenario non è coerente con la mappa (dimensioni diverse, oppure una partenza o
@@ -438,8 +442,8 @@ L'ordine segue i due casi d'uso.
 \mockup{0-load-empty.png}{Caricamento, stato iniziale: nessun file caricato. La verifica
   resta disattivata finché mancano mappa, scenario e soluzione (UC1, passo 1).}
 
-\mockup{1-load.png}{Caricamento: mappa e scenario caricati e controllati, con l'anteprima
-  della griglia; resta da caricare la soluzione (UC1, passi 2--4; RF1--RF3).}
+\mockup{1-load.png}{Caricamento: mappa e scenario scelti e controllati, con l'anteprima
+  della mappa; resta da caricare la soluzione (UC1, passi 2--4; RF1--RF3, RF14).}
 
 \mockup{2-validation-invalid.png}{Verifica di una soluzione non valida: esito, metriche ed
   elenco degli errori ordinati per istante, segnati anche sulla mappa. Ogni errore apre la
@@ -525,6 +529,7 @@ L'ordine segue i due casi d'uso.
                        funzionali (RF), UC1, glossario. \\
     0.2 & 10/12/2026 & Iter-1: UC2, requisiti non funzionali (RNF), glossario \\
     0.2 & 11/12/2026 & Iter-1: mockup \\
+    0.2 & 12/12/2026 & Iter-1: aggiunto RF14, mockup del caricamento \\
     \bottomrule
   \end{tabularx}
 \end{center}
