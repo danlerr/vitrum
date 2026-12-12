@@ -1,0 +1,42 @@
+/** Data Types */
+
+/** 
+ * A grid cell. (0, 0) is the top-left corner 
+ * x: column
+ * y: row 
+ */
+export type Position = {
+    x: number
+    y: number 
+}
+
+/** 
+ * The map of an instance 
+ * passable: Traversable cells array 
+ * row by row, (x, y) is at index 'y * width + x'
+ */
+export type Grid = {
+    width: number
+    height: number
+    passable: boolean[]
+}
+
+export type ScenarioEntry = {
+    start: Position
+    target: Position
+}
+
+/** 
+ * A solution produced by a solver
+ * paths[i][t]: cell occupied by agent i at timestep t 
+ */
+export type Solution = {
+    paths: Position[][]
+}
+
+/**
+ * Outcome of parsing a file 
+ */
+export type ParseResult<T> = 
+    | { ok: true; value: T }
+    | { ok: false; error: string; line?: number }
