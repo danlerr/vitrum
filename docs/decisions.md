@@ -9,7 +9,7 @@ Ogni decisione ha un numero progressivo (D-001, D-002, …) e riporta:
 
 - **Data**
 - **Contesto:** il problema o la domanda da cui nasce la decisione
-- **Alternative:** 
+- **Alternative:** le opzioni considerate
 - **Scelta:** l'opzione adottata
 - **Motivazione:** perché questa e non le altre
 - **Conseguenze:** cosa comporta per il resto del progetto
@@ -54,7 +54,7 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
   - le mappe di prova vengono dal benchmark MovingAI: da verificarne le condizioni d'uso.
 
   ---
-  ## D-003 - Rappresentazione dei dati nei lettori dei file
+## D-003 - Rappresentazione dei dati nei lettori dei file
 
 - **Data**: 13/12/2026
 - **Contesto:** bisognava decidere come rappresentare la mappa in TypeScript e come i lettori
