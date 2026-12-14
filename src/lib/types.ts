@@ -26,6 +26,14 @@ export type ScenarioEntry = {
     target: Position
 }
 
+/** The content of a MovingAI `.scen` file. */
+export type Scenario = {
+    mapName: string
+    width: number
+    height: number
+    entries: ScenarioEntry[]
+}
+
 /** 
  * A solution produced by a solver
  * paths[i][t]: cell occupied by agent i at timestep t 
