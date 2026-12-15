@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseMap } from '../src/lib/parseMap'
+import { BLOCKED, parseMap } from '../src/lib/parseMap'
 import berlinMap from './fixtures/Berlin_1_256.map?raw'
 
 const VALID = ['type octile', 'height 3', 'width 4', 'map', '.@..', '....', '..@T'].join('\n')
@@ -11,11 +11,11 @@ describe('parseMap', () => {
             value: {
                 width: 4,
                 height: 3,
-                passable: [
-                    true, false, true, true,
-                    true, true, true, true,
-                    true, true, false, false,
-                ],
+                passable: Uint8Array.from([
+                    1, 0, 1, 1,
+                    1, 1, 1, 1,
+                    1, 1, 0, 0,
+                ]),
             },
         })
     })
@@ -52,7 +52,7 @@ describe('parseMap', () => {
         expect(result.value.width).toBe(256)
         expect(result.value.height).toBe(256)
         expect(result.value.passable).toHaveLength(256 * 256)
-        expect(result.value.passable).toContain(false)
+        expect(result.value.passable).toContain(BLOCKED)
     }
 })
 })

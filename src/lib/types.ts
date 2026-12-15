@@ -18,7 +18,7 @@ export type Position = {
 export type Grid = {
     width: number
     height: number
-    passable: boolean[]
+    passable: Uint8Array
 }
 
 export type ScenarioEntry = {
