@@ -53,7 +53,7 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
   - `tests` è stato aggiunto a `include` in `tsconfig.app.json`;
   - le mappe di prova vengono dal benchmark MovingAI: da verificarne le condizioni d'uso.
 
-  ---
+---
 ## D-003 - Rappresentazione dei dati nei lettori dei file
 
 - **Data**: 13/12/2026
@@ -71,3 +71,52 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
     permette messaggi comprensibili all'utente (RNF3).
 - **Conseguenze:** tutti i lettori restituiscono `ParseResult<T>`; l'interfaccia mostra
   `error` e `line` quando `ok` è `false`.
+
+--- 
+## D-004 - TS | JS 
+
+- **Data**: 15/12/2026
+- **Contesto**: scelta linguaggio
+- **Alternative:** JavaScripts oppure TypeScript
+- **Scelta:** TypeScript
+- **Motivazione:** 
+  - Il sistema lavora soprattutto con dati strutturati: i tipi li descrivono in un punto unico del sistema
+  - Molti errori vengono scoperti in fase di compilazione invece che nel browser
+
+---
+## D-005 - Tecnologia rappresentazione della mappa e agenti 
+
+- **Data**: 15/12/2026
+- **Contesto:** 
+  bisognava scegliere come disegnare la mappa e, in seguito, gli agenti in
+  movimento. Le mappe del benchmark arrivano a 1491×656 celle (orz900d) e RNF1 chiede almeno
+  30 fotogrammi al secondo con 1000 agenti.
+- **Alternative:**
+  - <div> con CSS grid, un elemento per cella: il più semplice da scrivere;
+  - SVG: si scrive in JSX, con click e hover sugli elementi, ma ogni elemento è un nodo della
+    pagina gestito da React;
+  - Canvas 2D: un solo elemento in cui si disegna da codice.
+- **Test:**
+  La prima alternativa (<div>) è stata scartata prima del test, dato che il solo caricamento delle mappe (senza agenti)
+  non permetteva l'interazione fluida (prestazioni pessime - lag). 
+  Per le restanti alternativa abbiamo scritto entrambe le versioni (<canvas> e SVG), con zoom, trascinamento e agenti
+  che si muovono a ogni fotogramma, e le abbiamo misurate. In tutti i casi la riproduzione restava a 60 fotogrammi al secondo,
+  quindi abbiamo confrontato la parte del thread principale occupata dall'animazione:
+
+    | Mappa | Agenti | Canvas | SVG |
+    |---|---|---|---|
+    | Berlin_1_256 (256×256) | 1000 | 9% | 20% |
+    | Berlin_1_256 (256×256) | 2000 | 10% | 37% |
+    | Berlin_1_256 (256×256) | 5000 | 17% | 70% |
+    | orz900d (1491×656) | 1000 | 9% | 36% |
+    | orz900d (1491×656) | 2000 | 12% | 41% |
+    | orz900d (1491×656) | 5000 | 17% | 83% |
+
+- **Scelta:** Canvas 2D.
+- **Motivazione:**
+  - con 1000 agenti il canvas lascia libero circa il 90% del tempo di ogni fotogramma, l'SVG tra il 64% e l'80%.
+  - partire in SVG e scoprire più tardi che non regge vorrebbe dire riscrivere il componente 
+  centrale dell'applicazione a progetto avanzato.
+- **Conseguenze:** 
+  MapView disegna su un <canvas>, usando useRef e useEffect;
+  click e hover non sono automatici: la cella sotto il mouse va calcolata dalle coordinate;
