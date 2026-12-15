@@ -18,6 +18,7 @@ Una decisione non si cancella: se cambia, se ne aggiunge una nuova che la sostit
 e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto è evoluto.
 
 ---
+
 ## D-001 - Catalogo di istanze benchmark 
 
 - **Data**: 12/12/2026
@@ -31,6 +32,7 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
 - **Conseguenze:** decidere da dove prendere le istanze del catalogo (D-002), verificando le condizioni d'uso dei file MovingAI (ha API???).
 
 ---
+
 ## D-002 - Test automatici per la logica in `src/lib/`
 
 - **Data**: 13/12/2026
@@ -54,6 +56,7 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
   - le mappe di prova vengono dal benchmark MovingAI: da verificarne le condizioni d'uso.
 
 ---
+
 ## D-003 - Rappresentazione dei dati nei lettori dei file
 
 - **Data**: 13/12/2026
@@ -73,6 +76,7 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
   `error` e `line` quando `ok` è `false`.
 
 --- 
+
 ## D-004 - TS | JS 
 
 - **Data**: 15/12/2026
@@ -84,6 +88,7 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
   - Molti errori vengono scoperti in fase di compilazione invece che nel browser
 
 ---
+
 ## D-005 - Tecnologia rappresentazione della mappa e agenti 
 
 - **Data**: 15/12/2026
@@ -92,14 +97,14 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
   movimento. Le mappe del benchmark arrivano a 1491×656 celle (orz900d) e RNF1 chiede almeno
   30 fotogrammi al secondo con 1000 agenti.
 - **Alternative:**
-  - <div> con CSS grid, un elemento per cella: il più semplice da scrivere;
+  - `<div>` con CSS grid, un elemento per cella: il più semplice da scrivere;
   - SVG: si scrive in JSX, con click e hover sugli elementi, ma ogni elemento è un nodo della
     pagina gestito da React;
   - Canvas 2D: un solo elemento in cui si disegna da codice.
 - **Test:**
-  La prima alternativa (<div>) è stata scartata prima del test, dato che il solo caricamento delle mappe (senza agenti)
+  La prima alternativa (`<div>`) è stata scartata prima del test, dato che il solo caricamento delle mappe (senza agenti)
   non permetteva l'interazione fluida (prestazioni pessime - lag). 
-  Per le restanti alternativa abbiamo scritto entrambe le versioni (<canvas> e SVG), con zoom, trascinamento e agenti
+  Per le restanti alternativa abbiamo scritto entrambe le versioni (`<canvas>` e SVG), con zoom, trascinamento e agenti
   che si muovono a ogni fotogramma, e le abbiamo misurate. In tutti i casi la riproduzione restava a 60 fotogrammi al secondo,
   quindi abbiamo confrontato la parte del thread principale occupata dall'animazione:
 
@@ -118,5 +123,5 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
   - partire in SVG e scoprire più tardi che non regge vorrebbe dire riscrivere il componente 
   centrale dell'applicazione a progetto avanzato.
 - **Conseguenze:** 
-  MapView disegna su un <canvas>, usando useRef e useEffect;
+  MapView disegna su un `<canvas>`, usando useRef e useEffect;
   click e hover non sono automatici: la cella sotto il mouse va calcolata dalle coordinate;
