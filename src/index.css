@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-/* Design tokens from docs/brand-guidelines.tex */
-@theme {
+/* Design tokens from docs/brand-guidelines.tex.
+   "static": every variable is always emitted, also the ones no class uses,
+   because the map canvas reads them from JavaScript (render/mapRenderer.ts). */
+@theme static {
   /* Brand */
   --color-brand: #1f4e79;
   --color-brand-subtle: #e8eef5;
@@ -12,6 +14,9 @@
   --color-surface: #ffffff;
   --color-background: #f6f7f9;
   --color-border: #dde2e8;
+
+  /* Map: obstacle cells (from the mockups, not in the brand guidelines) */
+  --color-obstacle: #374151;
 
   /* Validation states */
   --color-valid: #067647;
