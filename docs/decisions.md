@@ -125,3 +125,40 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
 - **Conseguenze:** 
   MapView disegna su un `<canvas>`, usando useRef e useEffect;
   click e hover non sono automatici: la cella sotto il mouse va calcolata dalle coordinate;
+
+--- 
+
+  ## D-006 - Dove tenere zoom e posizione
+
+- **Data**: 17/12/2026
+- **Contesto:** zoom e posizione cambiano a ogni evento di zoom(mouse o pinch su pad) e del trascinamento, decine
+  di volte al secondo. Bisognava scegliere dove tenerli nel componente `MapView`.
+- **Alternative:**
+  - `useState`: ogni evento provoca un nuovo render del componente;
+  - `useRef`: si ridisegna direttamente il canvas, al massimo una volta per fotogramma (`requestAnimationFrame`).
+- **Scelta:** `useRef`.
+- **Motivazione:**
+  - con la riproduzione (RF7) un ciclo ridisegnerà mappa e agenti a ogni fotogramma, leggendo
+    l'istante corrente e il layout: se fossero stato di React, l'interfaccia si ridisegnerebbe
+    60 volte al secondo;
+  - tutto ciò che serve solo al canvas sta nello stesso posto e funziona allo stesso modo.
+
+---
+
+## D-008 - Separazione tra layout e disegno del `<canvas>` della mappa
+
+- **Data**: 17/12/2026
+- **Contesto:** `mapRenderer.ts` conteneva sia il calcolo di dove disegnare la griglia
+  (`computeLayout`) sia le funzioni per disegnare la mappa nel `<canvas>`. 
+  Lo zoom aggiungeva altre funzioni dello stesso tipo (layout).
+- **Alternative:**
+  - tutto in `mapRenderer.ts`;
+  - un file a parte per i calcoli del layout;
+- **Scelta:** `render/mapLayout.ts` per il layout (`MapLayout`, `computeLayout`, `zoomAt`,
+  `panBy`, `clampToView`, `screenToCell`); `render/mapRenderer.ts` solo per il disegno.
+- **Motivazione:**
+  - i calcoli sono funzioni pure: si testano senza canvas.
+  - se lo zoom si sposta male l'errore è in `mapLayout.ts`, se un colore o una linea sono
+    sbagliati è in `mapRenderer.ts` -> maggiore coesione;
+- **Conseguenze:** i test automatici coprono anche `render/mapLayout.ts`
+  (`tests/mapLayout.test.ts`). Questo estende D-002, che li prevedeva solo per `src/lib/`.
