@@ -1,7 +1,16 @@
+/**
+ * Draws the map on a canvas.
+ *
+ * It only draws: where the map is (cell size and origin) comes in as a MapLayout,
+ * computed in mapLayout.ts. The colours come from the design tokens in index.css.
+ *
+ * Every call redraws everything from scratch and keeps no state between calls,
+ * so zooming or panning is just another call with a different layout.
+ */
+
 import { BLOCKED } from "../lib/parseMap"
 import type { Grid } from "../lib/types"
-
-/** Canvas drawing of the map.*/
+import { AXIS_MARGIN, type MapLayout } from "./mapLayout"
 
 /** Colours and font used to draw the map. */
 type MapTheme = {
@@ -12,21 +21,6 @@ type MapTheme = {
     axisFont: string
 }
 
-/**
- * Where the grid is drawn on the canvas, in CSS pixels.
- * cellSize: side of a cell
- * originX, originY: top-left corner of cell (0, 0)
- */
-type MapLayout = {
-    cellSize: number
-    originX: number
-    originY: number
-}
-
-/** Space reserved above and to the left of the grid for the axis numbers (up to 4 digits). */
-const AXIS_MARGIN = 36
-/** Cells are never drawn larger than this, so small maps don't fill the screen. */
-const MAX_CELL_SIZE = 48
 /** Below this cell size the cell lines would cover the map, so they are not drawn. */
 const MIN_CELL_SIZE_FOR_LINES = 4
 /** Minimum distance between two axis numbers. */
@@ -50,37 +44,6 @@ export function readMapTheme(element: Element): MapTheme {
         gridLine: token("--color-border"),
         axisText: token("--color-muted"),
         axisFont: `${AXIS_FONT_SIZE}px ${token("--font-mono")}`,
-    }
-}
-
-/**
- * Fits the whole map in a view, centred, leaving room for the axis numbers.
- *
- * @param grid - The map to draw.
- * @param viewWidth - Width of the view in CSS pixels.
- * @param viewHeight - Height of the view in CSS pixels.
- */
-export function computeLayout(grid: Grid, viewWidth: number, viewHeight: number): MapLayout {
-    const availableWidth = Math.max(viewWidth - AXIS_MARGIN, 0)
-    const availableHeight = Math.max(viewHeight - AXIS_MARGIN, 0)
-
-    let cellSize = Math.min(
-        availableWidth / grid.width,
-        availableHeight / grid.height,
-        MAX_CELL_SIZE,
-    )
-    // Whole pixels keep the cell lines sharp; large maps need fractional cells to fit.
-    if (cellSize >= 1) {
-        cellSize = Math.floor(cellSize)
-    }
-
-    const contentWidth = AXIS_MARGIN + grid.width * cellSize
-    const contentHeight = AXIS_MARGIN + grid.height * cellSize
-
-    return {
-        cellSize,
-        originX: Math.round(Math.max((viewWidth - contentWidth) / 2, 0)) + AXIS_MARGIN,
-        originY: Math.round(Math.max((viewHeight - contentHeight) / 2, 0)) + AXIS_MARGIN,
     }
 }
 
@@ -125,10 +88,20 @@ export function drawMap(
     theme: MapTheme,
 ): void {
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+
+    // Cells and lines stay below and to the right of the axis numbers.
+    const width = ctx.canvas.clientWidth
+    const height = ctx.canvas.clientHeight
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(AXIS_MARGIN, AXIS_MARGIN, width - AXIS_MARGIN, height - AXIS_MARGIN)
+    ctx.clip()
     drawCells(ctx, grid, layout, theme)
     if (layout.cellSize >= MIN_CELL_SIZE_FOR_LINES) {
         drawCellLines(ctx, grid, layout, theme)
     }
+    ctx.restore()
+
     drawAxes(ctx, grid, layout, theme)
 }
 
@@ -189,6 +162,9 @@ function drawCellLines(ctx: CanvasRenderingContext2D, grid: Grid, layout: MapLay
 function drawAxes(ctx: CanvasRenderingContext2D, grid: Grid, layout: MapLayout, theme: MapTheme) {
     const { cellSize, originX, originY } = layout
     const step = axisStep(cellSize)
+    // When the grid goes past the top or left edge, the numbers stop there instead of leaving the view.
+    const top = Math.max(originY, AXIS_MARGIN)
+    const left = Math.max(originX, AXIS_MARGIN)
 
     ctx.fillStyle = theme.axisText
     ctx.font = theme.axisFont
@@ -196,12 +172,16 @@ function drawAxes(ctx: CanvasRenderingContext2D, grid: Grid, layout: MapLayout, 
     ctx.textAlign = "center"
     ctx.textBaseline = "bottom"
     for (const x of axisLabels(grid.width, step)) {
-        ctx.fillText(String(x), originX + (x + 0.5) * cellSize, originY - AXIS_GAP)
+        const centre = originX + (x + 0.5) * cellSize
+        if (centre < AXIS_MARGIN) continue // column hidden under the row numbers
+        ctx.fillText(String(x), centre, top - AXIS_GAP)
     }
 
     ctx.textAlign = "right"
     ctx.textBaseline = "middle"
     for (const y of axisLabels(grid.height, step)) {
-        ctx.fillText(String(y), originX - AXIS_GAP, originY + (y + 0.5) * cellSize)
+        const centre = originY + (y + 0.5) * cellSize
+        if (centre < AXIS_MARGIN) continue // row hidden under the column numbers
+        ctx.fillText(String(y), left - AXIS_GAP, centre)
     }
 }
