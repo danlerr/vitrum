@@ -1,19 +1,13 @@
 /** An option of a segmented control. */
 type Option<T extends string> = {
-    /** Value passed to onChange when the option is selected. */
     value: T
-    /** Text shown to the user. */
     label: string
 }
 
 type Props<T extends string> = {
-    /**Options showed */
     options: Option<T>[]
-    /** The selected option. */
     value: T
-    /** Called with the value of the option the user selects. */
     onChange: (value: T) => void
-    /** What the choice is about, read by screen readers (e.g. "Instance source"). */
     label: string
     className?: string
 }

@@ -1,16 +1,12 @@
 type Props = {
-    /** The selected option, shown in the field. */
     value: string
-    /** Extra information shown on the right, e.g. the size of the map. */
     detail?: string
-    /** What the choice is about, read by screen readers (e.g. "Map"). */
     label: string
     className?: string
 }
 
 /**
- * A field to choose one option from a list, e.g. the benchmark map.
- * For now it is only the closed field: it does not open and cannot change the value.
+ * A field to choose one option from a list, e.g. the benchmark map or scnario.
  */
 export default function Dropdown({ value, detail, label, className = "" }: Props) {
     return (
