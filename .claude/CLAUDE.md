@@ -30,8 +30,7 @@ React 19, TypeScript, Vite, Tailwind CSS 4. La mappa è disegnata su Canvas 2D (
   seguito, la verifica.
 - `src/render/`: il canvas. `mapLayout.ts` contiene i calcoli puri (layout, zoom,
   spostamento, cella sotto il mouse); `mapRenderer.ts` solo il disegno (D-007).
-- `src/components/`: componenti React. Quelli generici (`Button`, `Dropdown`,
-  `SegmentedControl`) non hanno stato: il valore e `onChange` arrivano dal genitore.
+- `src/components/`: componenti React.
 - `tests/`: test Vitest, raggruppati per area, con i file di prova in `tests/fixtures/`.
 - `public/maps/`: mappe servite in sviluppo.
 
