@@ -1,3 +1,4 @@
+import InfoBar from './components/InfoBar'
 import LoadPanel from './components/LoadPanel'
 import MapView from './components/MapView'
 import { parseMap } from './lib/parseMap'
@@ -9,8 +10,11 @@ const result = parseMap(await fetch(`/maps/${MAP_FILE}`).then((response) => resp
 export default function App() {
   return (
     <main className="flex h-screen bg-background">
-      <div className="min-w-0 flex-1 p-8">
-        {result.ok ? <MapView grid={result.value} /> : <p className="text-error">{result.error}</p>}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <InfoBar mapName={MAP_FILE} step="load" />
+        <div className="min-h-0 flex-1 p-8">
+          {result.ok ? <MapView grid={result.value} /> : <p className="text-error">{result.error}</p>}
+        </div>
       </div>
       <aside className="w-100 shrink-0 border-l border-border bg-surface p-5">
         <LoadPanel />
