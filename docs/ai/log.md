@@ -21,7 +21,7 @@ Le voci sono in ordine cronologico, dalla più vecchia alla più recente.
 
 - **Strumento:** Claude Code (Claude Opus 5.5)
 - **Attività:**
-  - *progettazione:* zoom ridisegnando il canvas (D-006), stato in `useRef` (D-007), calcoli separati dal disegno (D-008);
+  - *progettazione:* zoom ridisegnando il canvas (D-006), stato in `useRef` (D-007), calcoli separati dal disegno;
   - *codice:* test, assi fissi e limite allo spostamento scritti dall'AI.
 - **Errore dell'AI:** nessuno rilevante.
 

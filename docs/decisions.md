@@ -128,7 +128,7 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
 
 --- 
 
-  ## D-006 - Dove tenere zoom e posizione
+## D-006 - Dove tenere zoom e posizione
 
 - **Data**: 17/12/2026
 - **Contesto:** zoom e posizione cambiano a ogni evento di zoom(mouse o pinch su pad) e del trascinamento, decine
@@ -145,7 +145,7 @@ e la si indica con "Sostituisce D-00X". Così resta traccia di come il progetto 
 
 ---
 
-## D-008 - Separazione tra layout e disegno del `<canvas>` della mappa
+## D-007 - Separazione tra layout e disegno del `<canvas>` della mappa
 
 - **Data**: 17/12/2026
 - **Contesto:** `mapRenderer.ts` conteneva sia il calcolo di dove disegnare la griglia
