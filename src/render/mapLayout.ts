@@ -94,7 +94,7 @@ export function panBy(layout: MapLayout, dx: number, dy: number): MapLayout {
 
 /**
  * Keeps the map in the drawing area (the view without the axis margin), so it can never be lost:
- * a map smaller than the area stays entirely inside it, a larger one always covers all of it.
+ * on each axis, a map smaller than the area stays centred in it, a larger one always covers all of it.
  *
  * @param viewWidth - Width of the view in CSS pixels.
  * @param viewHeight - Height of the view in CSS pixels.
@@ -112,13 +112,13 @@ export function clampToView(layout: MapLayout, grid: Grid, viewWidth: number, vi
  * the drawing area from AXIS_MARGIN to `viewSize`.
  */
 function clampOrigin(origin: number, mapSize: number, viewSize: number): number {
-    const startOnStart = AXIS_MARGIN // the map starts where the area starts
-    const endOnEnd = viewSize - mapSize // the map ends where the area ends
-    // Smaller map: startOnStart < endOnEnd, and between the two it is inside the area.
-    // Larger map: endOnEnd < startOnStart, and between the two it covers the area.
-    const min = Math.min(startOnStart, endOnEnd)
-    const max = Math.max(startOnStart, endOnEnd)
-    return Math.min(Math.max(origin, min), max)
+    const areaSize = viewSize - AXIS_MARGIN
+    if (mapSize <= areaSize) {
+        // Same centring as computeLayout, so the fitted view does not move.
+        return AXIS_MARGIN + Math.round((areaSize - mapSize) / 2)
+    }
+    // From "the map ends where the area ends" to "the map starts where the area starts".
+    return Math.min(Math.max(origin, viewSize - mapSize), AXIS_MARGIN)
 }
 
 /** The cell under the point (px, py), or null if the point is outside the map. */

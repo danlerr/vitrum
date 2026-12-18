@@ -45,6 +45,10 @@ export default function MapView({ grid }: { grid: Grid }) {
       canvas.width = Math.round(canvas.clientWidth * dpr)
       canvas.height = Math.round(canvas.clientHeight * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // A larger view can make the whole map bigger than the zoom: then show the whole map.
+      if (layoutRef.current && layoutRef.current.cellSize <= fittedLayout().cellSize) {
+        layoutRef.current = null
+      }
       // A zoomed map must stay in view also when the view changes size.
       if (layoutRef.current) layoutRef.current = keepInView(layoutRef.current)
       draw()

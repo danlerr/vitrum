@@ -101,18 +101,16 @@ describe('clampToView', () => {
         expect(clampToView(fitted, grid(1491, 656), 1000, 700)).toEqual(fitted)
     })
 
-    it('keeps a map smaller than the area inside it', () => {
-        // The map is 640 px: its origin can go from 36 to 1000 - 640 = 360, and from 36 to 60.
-        expect(clampToView(panBy(FITTED, 5000, 5000), map, 1000, 700)).toEqual({
-            cellSize: 20,
-            originX: 360,
-            originY: 60,
-        })
-        expect(clampToView(panBy(FITTED, -5000, -5000), map, 1000, 700)).toEqual({
-            cellSize: 20,
-            originX: 36,
-            originY: 36,
-        })
+    it('keeps a map smaller than the area centred, however it is dragged', () => {
+        expect(clampToView(panBy(FITTED, 5000, 5000), map, 1000, 700)).toEqual(FITTED)
+        expect(clampToView(panBy(FITTED, -5000, -5000), map, 1000, 700)).toEqual(FITTED)
+    })
+
+    it('centres only the axis where the map is smaller than the area', () => {
+        // With 25 px cells the map is 800 px: narrower than the area (964 px), taller than it (664 px).
+        // Across it is centred, 36 + (964 - 800) / 2 = 118; down it can go from 700 - 800 = -100 to 36.
+        const zoomed = { cellSize: 25, originX: 500, originY: -5000 }
+        expect(clampToView(zoomed, map, 1000, 700)).toEqual({ cellSize: 25, originX: 118, originY: -100 })
     })
 
     it('keeps a map larger than the area covering all of it', () => {
