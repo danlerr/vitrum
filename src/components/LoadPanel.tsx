@@ -6,6 +6,19 @@ import SegmentedControl from "./SegmentedControl"
 type Source = "benchmark" | "upload"
 type ScenarioType = "even" | "random"
 
+/** Benchmark maps for now (the ones in public/maps); they will come from the catalogue. */
+const MAPS = [
+    { value: "Berlin_1_256", label: "Berlin_1_256", size: "256 × 256" },
+    { value: "maze-32-32-2", label: "maze-32-32-2", size: "32 × 32" },
+]
+
+/** Every benchmark map has 25 scenarios of each type. */
+const SCENARIO_COUNT = 25
+const SCENARIOS = Array.from({ length: SCENARIO_COUNT }, (_, index) => ({
+    value: String(index + 1),
+    label: String(index + 1),
+}))
+
 /**
  * The content of the side panel in the Load step: the choice of the instance
  * and, at the bottom, the button that starts the validation.
@@ -13,6 +26,8 @@ type ScenarioType = "even" | "random"
 export default function LoadPanel() {
     const [source, setSource] = useState<Source>("benchmark")
     const [scenarioType, setScenarioType] = useState<ScenarioType>("even")
+    const [selectedMap, setSelectedMap] = useState(MAPS[0].value)
+    const [selectedScenario, setSelectedScenario] = useState(SCENARIOS[0].value)
 
     const isBenchmark = source === "benchmark"
 
@@ -34,7 +49,13 @@ export default function LoadPanel() {
             <div className="flex flex-col gap-1.5">
                 <span className="text-xs text-muted">Map</span>
                 {isBenchmark ? (
-                    <Dropdown label="Map" value="Berlin_1_256" detail="256 × 256" />
+                    <Dropdown
+                        label="Map"
+                        options={MAPS}
+                        value={selectedMap}
+                        onChange={setSelectedMap}
+                        detail={MAPS.find((map) => map.value === selectedMap)?.size}
+                    />
                 ) : (
                     <p className="text-xs text-muted">Map upload: coming soon</p>
                 )}
@@ -54,7 +75,13 @@ export default function LoadPanel() {
                             onChange={setScenarioType}
                             className="shrink-0"
                         />
-                        <Dropdown label="Scenario number" value="1" detail="of 25" />
+                        <Dropdown
+                            label="Scenario number"
+                            options={SCENARIOS}
+                            value={selectedScenario}
+                            onChange={setSelectedScenario}
+                            detail={`of ${SCENARIO_COUNT}`}
+                        />
                     </div>
                 ) : (
                     <p className="text-xs text-muted">Scenario upload: coming soon</p>
