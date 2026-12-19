@@ -1,6 +1,7 @@
 import { useState } from "react"
 import Button from "./Button"
 import Dropdown from "./Dropdown"
+import Dropzone from "./Dropzone"
 import SegmentedControl from "./SegmentedControl"
 
 type Source = "benchmark" | "upload"
@@ -57,7 +58,11 @@ export default function LoadPanel() {
                         detail={MAPS.find((map) => map.value === selectedMap)?.size}
                     />
                 ) : (
-                    <p className="text-xs text-muted">Map upload: coming soon</p>
+                    <Dropzone
+                        accept=".map"
+                        label="Drop the map file here"
+                        onFile={(file) => console.log(file.name)}
+                    />
                 )}
             </div>
 
@@ -84,8 +89,24 @@ export default function LoadPanel() {
                         />
                     </div>
                 ) : (
-                    <p className="text-xs text-muted">Scenario upload: coming soon</p>
+                    <Dropzone
+                        accept=".scen"
+                        label="Drop the scenario file here"
+                        onFile={(file) => console.log(file.name)}
+                    />
                 )}
+            </div>
+
+            <div className="mt-3 flex flex-col gap-2">
+                <h2 className="text-xs font-medium tracking-wide uppercase">
+                    Solution{" "}
+                    <span className="font-mono font-normal tracking-normal text-muted normal-case">.json</span>
+                </h2>
+                <Dropzone
+                    accept=".json"
+                    label="Drop the solution file here"
+                    onFile={(file) => console.log(file.name)}
+                />
             </div>
 
             <Button className="mt-auto">Validate solution</Button>

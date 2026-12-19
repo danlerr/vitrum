@@ -16,7 +16,7 @@ export default function Button({ children, variant = "primary", type = "button",
     return(
         <button
             type={type}
-            className={`rounded-md px-4 py-2.5 text-sm font-medium
+            className={`rounded-md border px-4 py-2.5 text-sm font-medium
                   disabled:cursor-not-allowed disabled:opacity-50
                   ${variants[variant]} ${className}`}
             {...rest}
